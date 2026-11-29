@@ -3,7 +3,7 @@ name: obsidian-test
 description: Test this plugin in the running Obsidian app through the Obsidian CLI. Use to check a change to the settings tab or template application in the app, or before a release.
 ---
 
-Drive `test-vault` with the `obsidian` CLI. `obsidian help` lists the commands. If it says the CLI is not enabled, ask the user to turn it on in Settings > General > Advanced.
+`pnpm test:obsidian` checks template application in a private Obsidian instance, as CI does. For anything else, drive `test-vault` with the `obsidian` CLI. `obsidian help` lists the commands. If it says the CLI is not enabled, ask the user to turn it on in Settings > General > Advanced.
 
 ## Rules
 
