@@ -10,17 +10,21 @@ jobs:
     
     steps:
       - uses: actions/checkout@v7
-      
+
+      - uses: pnpm/action-setup@v6
+
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22.x'
-          
+          cache: pnpm
+
+      # pnpm installs exactly what pnpm-lock.yaml pins, and runs install scripts only for packages in pnpm-workspace.yaml allowBuilds
       - name: Install dependencies
-        run: npm install
-        
+        run: pnpm install --frozen-lockfile
+
       - name: Lint
-        run: npm run lint -- --max-warnings 0
-        
+        run: pnpm lint --max-warnings 0
+
       - name: Build
-        run: npm run build
+        run: pnpm build
