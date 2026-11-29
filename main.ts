@@ -28,7 +28,7 @@ export default class DefaultTemplatePlugin extends Plugin {
 			const shouldIgnore = this.settings.ignorePaths.some(ignorePath => {
 				const normalizedIgnorePath = normalizePath(ignorePath);
 				return normalizedFilePath === normalizedIgnorePath ||
-					normalizedFilePath.startsWith(normalizedIgnorePath + '/');
+					normalizedFilePath.startsWith(`${normalizedIgnorePath}/`);
 			});
 			if (shouldIgnore) return;
 
@@ -41,10 +41,10 @@ export default class DefaultTemplatePlugin extends Plugin {
 				while (parts.length > 0) {
 					const folderPath = parts.join('/');
 					const templatePath = this.settings.folderTemplates[folderPath] ||
-						Object.entries(this.settings.folderTemplates).find(([pattern]) => new RegExp('^' + pattern
+						Object.entries(this.settings.folderTemplates).find(([pattern]) => new RegExp(`^${pattern
 							.replace(/\/\*\*$/, '')
 							.replace(/[.+?^${}()|[\]\\]/g, '\\$&')
-							.replace(/\*\*\/|\*/g, token => token === '*' ? '[^/]*' : '(.*/)?') + '$').test(folderPath))?.[1];
+							.replace(/\*\*\/|\*/g, token => token === '*' ? '[^/]*' : '(.*/)?')}$`).test(folderPath))?.[1];
 					if (templatePath) {
 						const templateFile = this.app.vault.getAbstractFileByPath(templatePath);
 						if (templateFile instanceof TFile) return templateFile;
@@ -72,12 +72,8 @@ export default class DefaultTemplatePlugin extends Plugin {
 					
 					// Process template variables
 					const processedContent = templateContent
-						.replace(/\{\{date(?::([^}]+))?\}\}/g, (_, format: string | undefined) => {
-							return getMoment().format(format ?? 'YYYY-MM-DD');
-						})
-						.replace(/\{\{time(?::([^}]+))?\}\}/g, (_, format: string | undefined) => {
-							return getMoment().format(format ?? 'HH:mm');
-						})
+						.replace(/\{\{date(?::([^}]+))?\}\}/g, (_, format: string | undefined) => getMoment().format(format ?? 'YYYY-MM-DD'))
+						.replace(/\{\{time(?::([^}]+))?\}\}/g, (_, format: string | undefined) => getMoment().format(format ?? 'HH:mm'))
 						.replace(/\{\{title\}\}/g, file.basename);
 					
 					return processedContent;
@@ -92,10 +88,8 @@ export default class DefaultTemplatePlugin extends Plugin {
 		this.addSettingTab(new DefaultTemplateSettingTab(this.app, this));
 	}
 
-	onunload() {}
-
 	async loadSettings() {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData() as Partial<DefaultTemplateSettings>);
+		this.settings = { ...DEFAULT_SETTINGS, ...await this.loadData() as Partial<DefaultTemplateSettings> };
 	}
 
 	async saveSettings() {
@@ -142,7 +136,7 @@ class DefaultTemplateSettingTab extends PluginSettingTab {
 	}
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
-		const settings = this.plugin.settings;
+		const { settings } = this.plugin;
 		return [
 			{
 				name: 'Default template file',
@@ -167,7 +161,11 @@ class DefaultTemplateSettingTab extends PluginSettingTab {
 					}
 				},
 				onDelete: index => {
-					delete settings.folderTemplates[Object.keys(settings.folderTemplates)[index]];
+					const remaining: Record<string, string> = {};
+					Object.entries(settings.folderTemplates).forEach(([path, template], i) => {
+						if (i !== index) remaining[path] = template;
+					});
+					settings.folderTemplates = remaining;
 					void this.plugin.saveSettings();
 					this.update();
 				},

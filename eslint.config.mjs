@@ -16,4 +16,15 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ["**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-empty-function": "error",
+      "prefer-object-spread": "error",
+      "arrow-body-style": "error",
+      "prefer-template": "error",
+      "prefer-destructuring": "error",
+      "@typescript-eslint/no-dynamic-delete": "error",
+    },
+  },
 ]);
