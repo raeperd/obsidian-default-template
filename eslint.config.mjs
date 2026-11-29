@@ -16,4 +16,11 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ["**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-empty-function": "error",
+      "prefer-object-spread": "error",
+    },
+  },
 ]);
