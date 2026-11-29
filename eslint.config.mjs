@@ -21,6 +21,8 @@ export default defineConfig([
     rules: {
       "@typescript-eslint/no-empty-function": "error",
       "prefer-object-spread": "error",
+      "arrow-body-style": "error",
+      "prefer-template": "error",
     },
   },
 ]);
