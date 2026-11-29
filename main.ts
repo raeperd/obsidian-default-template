@@ -92,10 +92,8 @@ export default class DefaultTemplatePlugin extends Plugin {
 		this.addSettingTab(new DefaultTemplateSettingTab(this.app, this));
 	}
 
-	onunload() {}
-
 	async loadSettings() {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData() as Partial<DefaultTemplateSettings>);
+		this.settings = { ...DEFAULT_SETTINGS, ...await this.loadData() as Partial<DefaultTemplateSettings> };
 	}
 
 	async saveSettings() {
