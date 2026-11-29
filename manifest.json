@@ -1,7 +1,7 @@
 {
 	"id": "default-template",
 	"name": "Default Template",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"minAppVersion": "1.13.0",
 	"description": "Automatically apply templates to new notes with user-configurable template selection.",
 	"author": "raeperd",
