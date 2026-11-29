@@ -136,7 +136,7 @@ class DefaultTemplateSettingTab extends PluginSettingTab {
 	}
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
-		const settings = this.plugin.settings;
+		const { settings } = this.plugin;
 		return [
 			{
 				name: 'Default template file',
@@ -161,7 +161,11 @@ class DefaultTemplateSettingTab extends PluginSettingTab {
 					}
 				},
 				onDelete: index => {
-					delete settings.folderTemplates[Object.keys(settings.folderTemplates)[index]];
+					const remaining: Record<string, string> = {};
+					Object.entries(settings.folderTemplates).forEach(([path, template], i) => {
+						if (i !== index) remaining[path] = template;
+					});
+					settings.folderTemplates = remaining;
 					void this.plugin.saveSettings();
 					this.update();
 				},
