@@ -5,7 +5,6 @@ on:
     branches: [ main ]
 
 jobs:
-  # Runs on a self-hosted Mac with Obsidian installed. Install the runner with `./svc.sh install` so it can open apps.
   build:
     # The runner executes pull request code on the Mac, so skip pull requests from forks.
     if: github.event.pull_request.head.repo.full_name == github.repository

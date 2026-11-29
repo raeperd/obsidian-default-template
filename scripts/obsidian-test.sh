@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Tests template application in test-vault with the Obsidian app. Runs in CI on a self-hosted Mac.
 # The Obsidian CLI finds the app through $HOME/.obsidian-cli.sock, so a private HOME starts a second Obsidian
 # that the CLI talks to, and the Obsidian already open on the Mac stays untouched.
 set -euo pipefail
