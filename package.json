@@ -17,7 +17,7 @@
 	},
 	"packageManager": "pnpm@11.9.0",
 	"devDependencies": {
-		"@types/node": "^22.20.7",
+		"@types/node": "^22.20.8",
 		"esbuild": "0.28.2",
 		"eslint": "^10.16.0",
 		"eslint-plugin-obsidianmd": "^0.6.0",
